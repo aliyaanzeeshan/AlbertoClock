@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alberto Clocks | Luxury Timepieces</title>
+    <meta name="description" content="Alberto Clocks – timeless luxury watches, perfectly crafted.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<!-- Navigation -->
+<header id="site-header">
+    <nav class="navbar" aria-label="Main">
+        <a href="#home" class="logo" aria-label="Alberto Clocks home">
+            <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="16" cy="16" r="13"/><path d="M16 7v9l6 3.5" stroke-linecap="round"/></svg>
+            ALBERTO<span> CLOCKS</span>
+        </a>
+
+        <div class="nav-links" id="nav-links">
+            <a href="#home">Home</a>
+            <a href="#collections">Collections</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a href="#products">Shop</a>
+        </div>
+
+        <div class="nav-actions">
+            <a class="icon-button" href="#products" onclick="focusSearch()" aria-label="Search watches">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            </a>
+            <button class="wishlist-button icon-button" onclick="toggleWishlist()" aria-label="Open wishlist">
+                <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>
+                <span class="count" id="wishlist-count">0</span>
+            </button>
+            <button class="cart-button icon-button" onclick="toggleCart()" aria-label="Open cart">
+                <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                <span class="count" id="cart-count">0</span>
+            </button>
+            <button class="menu-button icon-button" onclick="toggleMenu()" aria-label="Menu"><span></span><span></span></button>
+        </div>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+    <img class="hero-media" src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=2000" alt="">
+    <div class="hero-content">
+        <p class="small-heading">Alberto Clocks</p>
+        <h1>TIMELESS ELEGANCE, PERFECTLY CRAFTED</h1>
+        <p class="hero-text">Precision timepieces for those who value quiet luxury, refined detail and craftsmanship that lasts a lifetime.</p>
+        <div class="hero-buttons">
+            <a href="#products" class="main-button">Shop Now</a>
+            <a href="#collections" class="main-button outline">Explore Collection</a>
+        </div>
+    </div>
+</section>
+
+<!-- Collection -->
+<section class="watch-collection" id="collections">
+    <div class="collection-container">
+        <div class="section-heading reveal">
+            <span class="section-label">Our collection</span>
+            <h2>Discover Our Watches</h2>
+            <p>Find the perfect timepiece for every occasion.</p>
+        </div>
+
+        <div class="collection-filters reveal" id="products">
+            <div class="search-box">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                <input type="text" id="searchInput" placeholder="Search your favorite watches..." aria-label="Search watches">
+            </div>
+            <select id="categoryFilter" aria-label="Filter by category">
+                <option value="All">All Collections</option>
+                <option value="Men">Men</option>
+                <option value="Women">Women</option>
+                <option value="Luxury">Luxury</option>
+            </select>
+        </div>
+
+        <div class="product-grid" id="product-list"></div>
+    </div>
+</section>
+
+<!-- Smart Watch Finder -->
+<section class="watch-finder" id="watch-finder">
+    <div class="finder-heading reveal">
+        <span class="section-label">Personal watch finder</span>
+        <h2>Find Your Perfect Watch</h2>
+        <p>Answer four quick questions and we'll recommend the right timepiece.</p>
+    </div>
+
+    <form id="watchFinderForm" class="reveal">
+        <div class="finder-question">
+            <label for="finderCategory">Who are you shopping for?</label>
+            <select id="finderCategory" required>
+                <option value="">Choose a category</option>
+                <option value="Men">Men</option>
+                <option value="Women">Women</option>
+                <option value="Luxury">Luxury Collection</option>
+                <option value="All">Show All Collections</option>
+            </select>
+        </div>
+        <div class="finder-question">
+            <label for="finderBudget">What's your budget?</label>
+            <select id="finderBudget" required>
+                <option value="">Select your budget</option>
+                <option value="10000">Under Rs. 10,000</option>
+                <option value="15000">Rs. 10,000 - 15,000</option>
+                <option value="22000">Rs. 15,000 - 22,000</option>
+                <option value="0">Any Budget</option>
+            </select>
+        </div>
+        <div class="finder-question">
+            <label for="finderOccasion">When will you wear it?</label>
+            <select id="finderOccasion" required>
+                <option value="">Choose an occasion</option>
+                <option value="Casual">Casual</option>
+                <option value="Formal">Formal</option>
+                <option value="Party">Party &amp; Events</option>
+                <option value="Gift">Special Gift</option>
+                <option value="Everyday">Everyday Wear</option>
+            </select>
+        </div>
+        <div class="finder-question">
+            <label for="finderStyle">Which style do you prefer?</label>
+            <select id="finderStyle" required>
+                <option value="">Choose your style</option>
+                <option value="Classic">Classic</option>
+                <option value="Modern">Modern</option>
+                <option value="Elegant">Elegant</option>
+                <option value="Luxury">Luxury</option>
+                <option value="Any">Surprise Me</option>
+            </select>
+        </div>
+        <button type="submit" class="finder-button main-button">Find My Perfect Watch</button>
+    </form>
+
+    <div id="finderResults" class="finder-results"></div>
+</section>
+
+<!-- About -->
+<section class="about-section" id="about">
+    <div class="about-grid">
+        <div class="about-image reveal">
+            <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=1000" alt="Alberto Clocks timepiece" loading="lazy">
+        </div>
+        <div class="about-content reveal">
+            <span class="section-label">Our story</span>
+            <h2>About Alberto Clocks</h2>
+            <p>Alberto Clocks brings together timeless style, considered design and dependable quality. Every watch in our collection is chosen to suit a personality and an occasion, and to be worn for years.</p>
+            <ul class="about-points">
+                <li><strong>Crafted with care</strong>Refined cases, polished finishes and balanced proportions.</li>
+                <li><strong>Precision inside</strong>Reliable movements for accurate timekeeping every day.</li>
+                <li><strong>Quality assured</strong>Each piece is inspected before it reaches you.</li>
+            </ul>
+            <a href="#contact" class="main-button dark">Contact Us</a>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="contact-section" id="contact">
+    <div class="section-heading reveal">
+        <span class="section-label">Get in touch</span>
+        <h2>Contact Us</h2>
+        <p>Have a question? Send us a message and our team will reply shortly.</p>
+    </div>
+
+    <div class="contact-grid">
+        <div class="contact-cards reveal">
+            <!-- Replace these placeholder details with your real ones -->
+            <div class="contact-card"><strong>Email</strong>support@albertoclocks.com</div>
+            <div class="contact-card"><strong>Phone</strong>+92 300 000 0000</div>
+            <div class="contact-card"><strong>Boutique</strong>Your showroom address, City</div>
+            <div class="contact-card"><strong>Hours</strong>Mon – Sat, 10:00 – 20:00</div>
+        </div>
+
+        <form id="contactForm" class="reveal">
+            <label>Your name<input type="text" placeholder="Your Name" required></label>
+            <label>Your email<input type="email" placeholder="Your Email" required></label>
+            <label>Your message<textarea placeholder="Your Message" rows="5" required></textarea></label>
+            <button type="submit" class="main-button dark">Send Message</button>
+        </form>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="main-footer">
+    <div class="footer-container">
+        <div class="footer-column footer-brand">
+            <h2>ALBERTO <span>CLOCKS</span></h2>
+            <p>Elegance in every second. Timeless watches designed for every moment.</p>
+            <div class="socials">
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.500" cy="6.500" r=".5"/></svg></a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg></a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="2"/><path d="M10 9h4v2c1-2 6-3 6 2v8h-4v-7c0-2-2-2-2 0v7h-4z"/></svg></a>
+            </div>
+        </div>
+        <div class="footer-column">
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a>
+            <a href="#collections">Collections</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-column">
+            <h3>Customer Support</h3>
+            <a href="#contact">Contact Us</a>
+            <a href="#contact">Customer Service</a>
+            <a href="#contact">Order Assistance</a>
+        </div>
+        <div class="footer-column">
+            <h3>Newsletter</h3>
+            <p>New arrivals and private offers, straight to your inbox.</p>
+            <form id="newsletterForm" class="newsletter">
+                <input type="email" placeholder="Your email" aria-label="Email address" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2026 Alberto Clocks. All Rights Reserved.</p>
+        <p>Designed with elegance &amp; precision.</p>
+    </div>
+</footer>
+
+<!-- Slide-out panels -->
+<div class="panel-overlay" id="panel-overlay" onclick="closePanels()"></div>
+
+<aside class="cart-panel" id="cart-panel" aria-label="Shopping cart">
+    <div class="cart-header">
+        <h2>Your Shopping Cart</h2>
+        <button onclick="toggleCart()" aria-label="Close cart">✕</button>
+    </div>
+    <div id="cart-items"></div>
+    <div class="cart-footer">
+        <div class="cart-total-row"><span>Total</span><h3>Rs. <span id="cart-total">0</span></h3></div>
+        <button class="checkout-button" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+</aside>
+
+<aside class="wishlist-panel" id="wishlist-panel" aria-label="Wishlist">
+    <div class="cart-header">
+        <h2>My Wishlist</h2>
+        <button onclick="toggleWishlist()" aria-label="Close wishlist">✕</button>
+    </div>
+    <div id="wishlist-items"></div>
+</aside>
+
+<!-- Thank You Order Confirmation -->
+<div class="thankyou-overlay" id="thankyou-card" role="dialog" aria-modal="true" aria-labelledby="thankyou-title">
+    <div class="thankyou-box">
+        <div class="success-icon">✓</div>
+        <h1 id="thankyou-title">Thank You</h1>
+        <h2>Your order has been received</h2>
+        <p>Thank you for choosing Alberto Clocks. We appreciate your trust in us.</p>
+        <div class="order-details">
+            <p>Order Number</p><strong id="thankyou-order"></strong>
+            <p>Total Amount</p><strong id="thankyou-total"></strong>
+        </div>
+        <p class="thankyou-message">We hope you enjoy your new timepiece.</p>
+        <button onclick="closeThankYou()">Continue Shopping</button>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
